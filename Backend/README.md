@@ -46,6 +46,36 @@ Example:
 }
 ```
 
-### Additional Notes
-- Password will not be included in the response.
-- JWT token is generated using the user's `_id` and the secret from environment variables.
+## `/users/login` Enpoint
+
+### Description
+
+Authenticates a user using their email and password, returning a JWT token upon successful login
+
+### HTTP Method
+
+`POST`
+
+### Enpoint 
+
+`/users/login`
+
+### Request Body
+
+The request body should be in JSON format an include the following fields:
+
+- `email` (string):user's email address(must be a valid email).
+- `password` (string):User's password(minimum 6 characters).
+
+### Response
+
+#### Success (201)
+```json
+- `user`  (object):
+    - `fullname` (object).
+      - `firstname` (string): User's first name(minimum 3 characters).
+      - `lastname` (string): User's last name(minimum 3 characters).
+    -`email` (string):User's email address(must be a valid email).
+    - `password` (string): User's password (minimum 6 characters).
+- `token`(string): JWT Token
+```

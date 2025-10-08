@@ -14,6 +14,14 @@ router.post('/register',[
 )
 
 
+router.post('/login',[
+    body('email').isEmail().withMessage('Invalid Email'),
+    body('password').isLength({min : 6}).withMessage('Invalid Password')
+],
+   userController.loginUser
+)
+
+
 
 
 module.exports = router;
