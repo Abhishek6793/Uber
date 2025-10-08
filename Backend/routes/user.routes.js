@@ -4,6 +4,7 @@ const {body} = require("express-validator");
 //express validator is used for
 //It ensures that data sent from the frontend (client) is valid, clean, and secure before it reaches your backend logic or database.
 const userController = require('../controllers/user.controller');
+const authMiddleware = require('../middlewares/auth.middleware');
 
 router.post('/register',[
     body('email').isEmail().withMessage('Invalid Email'),
@@ -21,7 +22,9 @@ router.post('/login',[
    userController.loginUser
 )
 
+router.get('/profile',authMiddleware.authUser, userController.getUserProfile)
 
+router.get('/logout', authMiddleware.authUser, userController.logoutUser);
 
 
 module.exports = router;
