@@ -5,6 +5,7 @@ import React, { createContext, useState } from 'react'
 export const UserDataContext = createContext();
 
 //UserDataContext.Provider is used to provide data to all components
+//The ({ children }) means it receives whatever components you wrap inside it.
 const UserContext = ({children}) => {
     const [user, setUser] = useState(
         {
@@ -20,7 +21,7 @@ const UserContext = ({children}) => {
   return (
     <div>
         
-      <UserDataContext.Provider value={[user,setUser]} >
+      <UserDataContext.Provider value={{user,setUser}} >
         {children}
       </UserDataContext.Provider>
     

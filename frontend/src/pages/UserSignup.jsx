@@ -1,5 +1,9 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect, useContext } from "react";
+import { Link,useNavigate } from "react-router-dom";
+import axios from "axios";
+import {UserDataContext} from "../context/userContext";
+
+//jo new user create hua usko mongodb tak bhejne ke liye axios use karte hain.
 
 const UserSignup = () => {
   const [email, setEmail] = useState("");
@@ -8,22 +12,33 @@ const UserSignup = () => {
   const [lastName, setLastname] = useState("");
   const [userData, setUserData] = useState({});
 
-  const submitHandler = (e) => {
+  const navigate = useNavigate();
+
+  const {user,setUser}=useContext(UserDataContext);
+
+
+
+  //'e' represents the form submission event that occurred when the user clicked the submit button or pressed Enter.
+  const submitHandler = async (e) => {
     e.preventDefault(); //isse reloading of page rukh jaata hai.
-    const payload = {
-      fullName: {
-        firstName: firstName,
-        lastName: lastName,
+    const newUser = {
+      fullname:{
+        firstname:firstName,
+        lastname:lastName
       },
-      email: email,
-      password: password,
-    };
+      email:email,
+      password:password
+    }
 
-    // Log the payload immediately (state updates are async)
-    console.log("submit payload:", payload);
-
-    // Update state (this is async — useEffect below will log the updated state)
-    setUserData(payload);
+    const response= await axios.post(`${import.meta.env.VITE_BASE_URL}/users/register`,newUser);
+    
+    //201 means resource created successfully
+    if(response.status===201){
+      const data=response.data;
+      setUser(data.user);
+      localStorage.setItem('token',data.token);
+      navigate('/home');
+    }
 
     //form submit karne pe sara field khali ho jaaye.
     setEmail("");
@@ -92,7 +107,7 @@ const UserSignup = () => {
             type="submit"
             className="bg-[#111] text-white font-semibold mb-3 rounded px-4 py-2 w-full text-lg"
           >
-            Login
+            create account
           </button>
         </form>
 

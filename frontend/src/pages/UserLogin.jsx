@@ -1,5 +1,7 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { use, useContext, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {UserDataContext } from "../context/userContext";
+import axios from "axios";
 
 const UserLogin = () => {
   const [email, setEmail] = useState("");
@@ -7,13 +9,26 @@ const UserLogin = () => {
   const [userData, setUserData] = useState({});
   //when we type data in email react can't recognize it so to solve this problem we use hooks;
 
+  const {user,setUser}=useContext(UserDataContext);
+  const navigate=useNavigate();
+
   // submit handler defined once and referenced by the form
-  const submitHandler = (e) => {
+  const submitHandler =async (e) => {
     e.preventDefault();
-    setUserData({
+    const userData={
       email: email, 
       password:password
-     });
+     }
+
+     const response= await axios.post(`${import.meta.env.VITE_BASE_URL}/users/login`,userData);
+       
+      if(response.status===200){  
+        const data=response.data;
+        setUser(data.user);
+        localStorage.setItem('token',data.token);
+        navigate('/home');
+      }
+    
       
     setEmail("");
     setPassword("");

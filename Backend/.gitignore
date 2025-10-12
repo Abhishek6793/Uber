@@ -1,9 +1,2 @@
-node_modules/
 .env
-*.log
-.cache/
-.vscode/
-.DS_Store
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
+node_modules
